@@ -1,0 +1,344 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[margin=1.05in,headheight=15pt,headsep=16pt]{geometry}
+\definecolor{ink}{RGB}{24,68,91}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Yitzchak Shmalo},pdftitle={The largest strong subadditivity violation for a random-state entropy profile}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\rr}{\mathbb R}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Unequal dimensions in the largest violation]{The largest strong subadditivity violation for a random-state entropy profile}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+The first persistent violation of strong subadditivity for refined
+R\'enyi entropy of complex Haar states uses two outer systems of
+equal dimension. Does that symmetry persist when we optimize the
+size of the violation? For real dimension ratios we give the exact
+infimum at every order and prove that the negative minimum is
+attained only at equal increments. For integer dimensions the answer
+changes. At order $22$ the unique optimal outer dimensions, up to
+interchange, are $13$ and $14$. The proof reduces the infinite search
+to two adjacent integers by bounding nonnegative errors at the four arguments.
+\end{abstract}
+\maketitle
+
+\section{The question}
+For a density matrix $\rho$ and an order $p>0$ let
+$\rho_{[p]}=\rho^p/\Tr(\rho^p)$ and
+$\widetilde S_p(\rho)=-\Tr(\rho_{[p]}\log\rho_{[p]})$.
+Following the refined entropy of Dong~\cite{Dong}, we take the
+normalized power separately on each reduced state. For a complex
+Haar unit vector on four systems of dimensions $(A,b,C,e)$, consider
+\[
+ \Delta_p=\widetilde S_p(12)+\widetilde S_p(23)
+             -\widetilde S_p(2)-\widetilde S_p(123).
+\]
+The numbers in parentheses specify which of the four systems
+are retained in the partial trace. All logarithms are natural.
+
+Grimaldi and Headrick~\cite{GH} study entropy inequalities for
+typical states. The question here concerns the magnitude of a
+violation for the normalized powers. We use the single-cut
+approximation in~\cite{Profile}, which follows from the
+Marchenko--Pastur law and the asymptotic theory of random density
+matrices~\cite{MP,Nechita}. For each fixed $p>0$, as $AbCe\to\infty$,
+the difference between $\Delta_p$ and
+\[
+ \GG_p(x+s)+\GG_p(x+r)-\GG_p(x)-\GG_p(x+s+r)
+\]
+tends to zero in probability, where
+\[
+ s=\log A,\quad r=\log C,\quad x=\tfrac12\log(b/e)-\tfrac12(s+r),
+ \qquad
+ \GG_p(t)=-|t|+(1-p\partial_p)\log M_p(e^{-2|t|}),
+\]
+and $M_p(c)={}_2F_1(1-p,-p;2;c)$. For fixed outer dimensions, every
+real offset $x$ is obtained as a limit by choosing $b,e\to\infty$
+with $b/e\to\exp(2x+s+r)$.
+
+For $\ell>1$, let $P(\ell)$ solve
+$\GG_p(0)=\GG_p(\log\ell)$. The balanced crossing theorem of~\cite{Profile}
+gives a unique such positive order. With $s,r\ge\log\ell$ a
+negative limiting value is possible precisely for $p>P(\ell)$.
+The centered choice $s=r=\log\ell$ already witnesses this.
+We ask which dimensions give the most negative value.
+\section{The sharp real minimum}\label{sec:min}
+Write $G=\mathcal G_p$, $L=\log\ell$ and $a_p$ for the positive
+maximizer of $G$ on the half-line when $p>2+\sqrt 3$. Set
+\[
+ D(x;s,r)=G(x+s)+G(x+r)-G(x)-G(x+s+r).
+\]
+One must distinguish the smallest order allowing a negative value
+from the smallest value at a given order.
+
+\begin{theorem}\label{thm:min}
+Let $\ell>1$. If $p>P(\ell)$ and $q=\max\{L,a_p\}$, then
+\[
+ \min_{x\in\mathbb R,\ s,r\ge L}D(x;s,r)=2\{G(0)-G(q)\}.
+\]
+Equality occurs only for $s=r=q$ and $x=-q$. At or below $P(\ell)$
+the infimum is zero. It is attained only at the threshold, with
+$s=r=L$ and $x=-L$.
+\end{theorem}
+
+\begin{proof}
+Below and at the threshold use the scalar inequality in~\cite{Profile}
+and let $x\to+\infty$ with fixed increments. Indeed
+$G(t)=-t+o(1)$ at positive infinity. Now suppose $p>P(\ell)$, so
+$G(L)>G(0)$. Put $\alpha=a_p$ and $M=G(\alpha)$. The profile
+increases strictly on $[0,\alpha]$. On $[\alpha,\infty)$ it
+decreases strictly and is strictly concave by the shape lemma
+of~\cite{Profile}.
+
+First suppose $L\le\alpha$. Define
+\[
+ H(t)=G(\max\{|t|,\alpha\}),\qquad E(t)=H(t)-G(t).
+\]
+Since $G'(\alpha)=0$, the even function $H$ is concave on the line.
+The difference $E$ takes values in $[0,M-G(0)]$, with its maximum only
+at zero. Write $D_H$ for the same four-term expression with $H$ in
+place of $G$. Decreasing increments of a concave function give
+$D_H\ge0$. In fact
+\begin{align}
+ D-2\{G(0)-M\}
+   &=D_H+E(x)+E(x+s+r) \notag\\
+   &\quad+\{M-G(0)-E(x+s)\}+\{M-G(0)-E(x+r)\}. \label{eq:cost}
+\end{align}
+Equality forces
+both middle arguments to vanish, hence $s=r=-x$. Then
+$E(s)=0$ requires $s\ge\alpha$ and
+$D_H=2\{M-H(s)\}=0$ requires $s\le\alpha$.
+
+Now suppose $L>\alpha$. The reflection and the tangent argument below follow the
+proof of the shape lemma in~\cite{Profile}; the difference is that a negative lower
+bound is kept when $G(s)>G(0)$. Order $s\le r$ and reflect
+$x\mapsto-x-s-r$ if necessary to ensure $x\ge-(s+r)/2$.
+The function $Q_s(t)=G(t)-G(t+s)$ strictly increases for $t\ge0$.
+For $0<t<\alpha$ the two derivatives have opposite signs.
+For $t\ge\alpha$ use strict concavity. The tangent at $s$ strictly
+majorizes $G$ on the positive half-line except at $s$ itself.
+Indeed this holds from $\alpha$ onwards by concavity, and to the
+left of $\alpha$ the tangent is above the maximum.
+
+Put $z=x+s$. If $z\le0$ we have $x+r\ge-z\ge0$, whence
+\[
+ D=Q_s(-z)+Q_s(x+r)\ge 2Q_s(0)\ge2\{G(0)-G(L)\}.
+\]
+Equality requires $z=x+r=0$ and $s=L$. If $z>0$, use $x+r\ge z$ to get
+\[
+ D\ge 2G(z)-G(z-s)-G(z+s).
+\]
+For $z>s$ the right side equals $Q_s(z)-Q_s(z-s)>0$. For
+$0<z\le s$ the tangent bound at $s$ applied to $s-z$ and $s+z$
+makes it strictly larger than $2\{G(z)-G(s)\}$. Since $G$ has no
+interior minimum on $[0,s]$, this is at least
+$2\min\{G(0)-G(s),0\}\ge2\{G(0)-G(L)\}$. Substitution gives
+attainment in each case.
+\end{proof}
+
+For integral $\ell$, while $a_p\le L$, the negative real minimum
+is attained by two outer dimensions $\ell$ and equal middle and
+purifying dimensions. This remains true for an interval of orders
+just above $P(\ell)$, since $G'(L)<0$ at the crossing and the
+derivative varies continuously with the order. The real minimizer
+need not stay on the logarithms of integers.
+
+\section{An integer minimizer with unequal dimensions}\label{sec:integer}
+\begin{theorem}\label{thm:twentytwo}
+At $p=22$, minimize $D(x;\log A,\log C)$ over all integers $A,C\ge2$
+and all real $x$. The only minimizers, up to interchange, are
+\[
+ A=13,\qquad C=14,\qquad x=-\tfrac12\log182 .
+\]
+The minimum lies strictly between $-0.809537371381$ and
+$-0.809537371380$.
+\end{theorem}
+
+Thus the minimizing profile is realized by complex Haar states in
+dimensions $(13,b,14,b)$ as $b\to\infty$. Indeed in the four-cut
+law of~\cite{Profile} the coordinate is
+$x=\frac12\log(b/e)-\frac12\log(AC)$. The result optimizes the
+limiting defect. It gives no deterministic bound of this size on
+individual states.
+
+\begin{proof}
+Put $A_0=\log13$, $B_0=\log14$, $u=\log(17/16)$ and
+$v=\log(338/25)$. Define
+\[
+ w=(A_0+B_0)/2,\qquad k=(B_0-A_0)/2.
+\]
+We will use the following strict bounds, certified in the next section.
+\begin{align}
+ &0<G'(w)<0.0012,\qquad G'(v)<0,\qquad v-w<0.003,\label{eq:slope22}\\
+ &G''>0\ \text{on }[0,u],\qquad G''<0\ \text{on }[A_0,B_0],\label{eq:bend22}\\
+ &G(w)-G(0)>0.4,\qquad G(k)-G(0)<0.00015,\label{eq:point22}\\
+ &\min\{G(u)-G(0),G(w)-G(A_0),G(w)-G(B_0)\}>0.00031.\label{eq:sep22}
+\end{align}
+By the derivative signs $w<\alpha=a_{22}<v<B_0$. Concavity on
+$[A_0,B_0]$ gives $M-G(w)<0.0012\cdot0.003$ for $M=G(\alpha)$.
+Thus the centered candidate $D_*=2\{G(k)-G(w)\}$ satisfies
+\[
+ D_*-2\{G(0)-M\}<2(0.00015+0.0012\cdot0.003)<0.00031 .
+\]
+
+Consider any $D\le D_*$ with increments $s,r$. The nonnegative
+terms on the right of~\eqref{eq:cost} sum to less than $0.00031$.
+The same bound therefore holds for every partial sum.
+For either middle argument $t$ with $|t|\ge u$,
+$M-G(0)-E(t)\ge G(u)-G(0)$ by monotonicity up to $\alpha$.
+Hence $|x+s|,|x+r|<u$. In particular $x<0<x+s+r$, since
+$s,r\ge\log 2>u$. Put $b_1=-x$ and $b_2=x+s+r$. Both middle
+values of $H$ equal $M$, so
+\[
+ D_H+E(x)+E(x+s+r)=\{M-G(b_1)\}+\{M-G(b_2)\}.
+\]
+Both terms on the right are nonnegative, and their sum is one
+of the partial sums just bounded. By~\eqref{eq:sep22} and the shape
+of $G$, each $b_i$ lies strictly between $A_0$ and $B_0$.
+
+As $s=b_1+(x+s)$ and $r=b_1+(x+r)$, both exponentials are strictly
+between $13\cdot16/17>12$ and $14\cdot17/16<15$. They are integers.
+Moreover $2A_0<s+r=b_1+b_2<2B_0$, excluding the two equal pairs.
+It remains to optimize the offset for the pair $13,14$.
+Write $h=x+w$. The inner arguments are $h-k,h+k$ and the absolute
+outer arguments are $w-h,w+h$. Since $G'(0)=0$, evenness extends strict
+convexity from $[0,u]$ to $[-u,u]$. Averaging $k-h$ and $k+h$
+shows that the inner sum is at least $2G(k)$. The outer sum is at most $2G(w)$ by strict
+concavity on $[A_0,B_0]$. Equality requires $h=0$.
+\end{proof}
+\section{Verification by rational arithmetic}\label{sec:certificate}
+The certificate uses no random states. For the variable order $p$
+write $c=e^{-2t}$ for $t\ge0$. Set $Z=M_{22}(c)$ and
+$A_1=\partial_p M_p(c)|_{p=22}$. Both are polynomials. To see why
+the derivative needs one more term, let $z_j(p)$ denote the
+coefficient of $c^j$ in $M_p$. Then
+\[
+ z_0=1,\qquad z_{j+1}=z_j\frac{(p-j-1)(p-j)}{(j+1)(j+2)}.
+\]
+At $p=22$, the coefficients from $j=22$ onwards vanish.
+Their derivatives vanish from $j=23$ onwards because the two
+successive factors have supplied a double zero. In particular
+$z_{22}'(22)=1/(22\cdot23)$. Differentiation up to $c=1$ is valid
+by local uniform convergence. For instance on $|p-22|\le 1/2$
+the series ratio in absolute value is at most $1-3/j$ for all
+sufficiently large $j$ and $0\le c\le1$. The same conclusion for
+the order derivative on a smaller disk follows from Cauchy's formula.
+The polynomial identities for positive $t$ extend to $t=0$ from
+the right, with $G'(0)=0$ by direct substitution.
+
+Put $\mathcal E=c\,d/dc$, $U=\mathcal EZ$, $V=\mathcal EA_1$,
+$W=\mathcal EU$ and $X=\mathcal EV$. Then
+\begin{align*}
+ G(t)&=\tfrac12\log c+\log Z-22 A_1/Z,\\
+ G'(t)&=-1-2\{U/Z-22(VZ-UA_1)/Z^2\},\\
+ G''(t)&=4N(c)/Z^3,\\
+ N&=(WZ-U^2)Z-22(XZ^2-WA_1Z-2UVZ+2A_1U^2).
+\end{align*}
+All nonzero coefficients of $Z$ are positive. The degree of $N$ is
+$64$. For endpoints $l<h$ use the polynomial
+\[
+ (1+y)^{64} N\!\left(\frac{l+hy}{1+y}\right).
+\]
+For $[l,h]=[256/289,1]$ all $65$ coefficients are positive.
+For $[l,h]=[1/196,1/169]$ all are negative. This proves
+\eqref{eq:bend22}, including both endpoints. The constant and
+leading coefficients check the endpoints directly. Substitution of
+$c=1/182$ and $c=(25/338)^2$ gives the derivative signs and bound
+in \eqref{eq:slope22}. Finally
+$(338/25)^2<182(1.003)^2$ gives the claimed width.
+
+For two arguments with parameters $c,d$, the logarithms in their
+difference combine into $\tfrac12\log(cZ(c)^2/(dZ(d)^2))$.
+All parameters are rational. For any positive rational argument
+extract a power of two to leave $1\le q\le2$ and put
+$y=(q-1)/(q+1)$. Use
+\[
+ 0\le\log q-2\sum_{j=0}^{19}\frac{y^{2j+1}}{2j+1}
+ \le\frac{2y^{41}}{41(1-y^2)}
+\]
+both for the reduced argument and for $2$. The resulting outward
+bounds are as follows.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Lower endpoint & Upper endpoint\\
+\midrule
+$G(w)-G(0)$ & $0.404916071131$ & $0.404916071132$\\
+$G(k)-G(0)$ & $0.000147385441$ & $0.000147385442$\\
+$G(u)-G(0)$ & $0.000394473289$ & $0.000394473290$\\
+$G(w)-G(A_0)$ & $0.000461019924$ & $0.000461019925$\\
+$G(w)-G(B_0)$ & $0.000390124324$ & $0.000390124325$\\
+\midrule
+Centered $(13,13)$ & $-0.808910102414$ & $-0.808910102413$\\
+Centered $(14,14)$ & $-0.809051893615$ & $-0.809051893614$\\
+Centered $(13,14)$ & $-0.809537371381$ & $-0.809537371380$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These bounds imply \eqref{eq:point22} and \eqref{eq:sep22}. The last
+row evaluates the difference directly before rounding. The two equal
+pairs illustrate why rounding both optimal real dimensions in the
+same direction gives the wrong answer.
+
+\section*{Scope and reproducibility}
+The shape and limit statements are inputs from~\cite{Profile}. The
+new calculation concerns the scalar minimum. It leaves open the
+classification of the optimal integer pair at general orders.
+It also leaves open the distribution of the smallest gap in a finite
+sample. The file \texttt{certify\_22.py} checks the strict
+inequalities by integer and rational arithmetic and prints
+\texttt{certificate\_22.json}. Python 3.10 or later suffices.
+No external data are used.
+
+\section*{Acknowledgments and funding}
+The research program uses Math Brain and the Brain framework
+\cite{Brain,Framework}. It received support from the European
+Research Council under the European Union's Horizon Europe research
+and innovation program (grant agreement No.~101041711), Convex
+Nexus Capital, the Israel Science Foundation (grant 4101/25) and
+Axia through the BRAG Research Partnership. Google Cloud provided
+computational resources to the program through its education credits
+program (credit 530550103).
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management
+role there.
+
+\section*{Use of generative AI}
+Under the author's direction, OpenAI Codex developed the argument,
+identified the integer example, drafted the text and implemented
+the rational bounds in Python. The earlier profile paper describes the
+contributions of OpenAI Codex and Anthropic Claude to its results.
+A second Codex session, which did not write the paper, checked the proof and
+recomputed the bounds with a program of its own. The paper has not undergone
+external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Dong} X. Dong, The gravity dual of R\'enyi entropy,
+\emph{Nature Communications} \textbf{7} (2016), 12472.
+\href{https://arxiv.org/abs/1601.06788}{arXiv:1601.06788}.
+\bibitem{GH} G. Grimaldi and M. Headrick, Holographic entropy
+inequalities \& typical states, 2026.
+\href{https://arxiv.org/abs/2610.33905}{arXiv:2610.33905}.
+\bibitem{MP} V. A. Marchenko and L. A. Pastur, Distribution of
+eigenvalues for some sets of random matrices, \emph{Math. USSR-Sb.}
+\textbf{1} (1967), 457--483.
+\href{https://doi.org/10.1070/SM1967v001n04ABEH001994}{doi:10.1070/SM1967v001n04ABEH001994}.
+\bibitem{Nechita} I. Nechita, Asymptotics of random density
+matrices, \emph{Ann. Henri Poincar\'e} \textbf{8} (2007), 1521--1538.
+\href{https://arxiv.org/abs/quant-ph/0702154}{arXiv:quant-ph/0702154}.
+\bibitem{Profile} Y. Shmalo, \emph{The first strong subadditivity
+violation for refined R\'enyi entropy in Haar random states},
+\href{https://github.com/yspennstate/refined-renyi-haar-strong-subadditivity/tree/5d37a10bdf70197a9ac0d4568d69b0eae6ab815d}{version 2, 29 December 2026}.
+\bibitem{Brain} Y. Shmalo, \emph{Math research brain}, 2026.
+\href{https://github.com/yspennstate/math-brain-public}{Project description}.
+\bibitem{Framework} Y. Shmalo, \emph{Brain framework}, 2026.
+\href{https://github.com/yspennstate/brain-framework-public}{Project description}.
+\end{thebibliography}
+\end{document}
